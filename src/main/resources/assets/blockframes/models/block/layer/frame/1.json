@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/layer/height1",
+  "parent": "minecraft:block/layer/tinted_height1",
   "textures": {
     "top": "blockframes:block/block_frame",
     "bottom": "blockframes:block/block_frame",

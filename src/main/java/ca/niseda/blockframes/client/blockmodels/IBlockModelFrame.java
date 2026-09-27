@@ -10,6 +10,7 @@ import net.minecraft.client.render.block.model.BlockModelStandard;
 import net.minecraft.client.render.block.model.generic.BlockModelGeneric;
 import net.minecraft.client.render.texture.stitcher.IconCoordinate;
 import net.minecraft.client.render.texture.stitcher.TextureRegistry;
+import net.minecraft.core.item.ItemPlaceable;
 import net.minecraft.core.item.block.ItemBlock;
 import net.minecraft.core.util.helper.Side;
 import net.minecraft.core.world.WorldSource;
@@ -29,8 +30,15 @@ public interface IBlockModelFrame {
 	}
 
 	default IconCoordinate getBlockTexture(@NotNull WorldSource source, @NotNull TilePosc tilePos) {
-		if (source.getTileEntity(tilePos) instanceof TileEntityFrame tileEntityFrame && tileEntityFrame.item != null && tileEntityFrame.item.getItem() instanceof ItemBlock<?> itemBlock) {
-			BlockModel<?> blockModel = BlockModelDispatcher.getInstance().getDispatch(itemBlock.getBlock());
+		if (source.getTileEntity(tilePos) instanceof TileEntityFrame tileEntityFrame && tileEntityFrame.item != null) {
+			BlockModel<?> blockModel;
+			if (tileEntityFrame.item.getItem() instanceof ItemBlock<?> itemBlock)
+				blockModel = BlockModelDispatcher.getInstance().getDispatch(itemBlock.getBlock());
+			else if (tileEntityFrame.item.getItem() instanceof ItemPlaceable itemPlaceable) {
+				blockModel = BlockModelDispatcher.getInstance().getDispatch(itemPlaceable.getBlock());
+			} else {
+				return framedTexture;
+			}
 			if (blockModel instanceof BlockModelGeneric<?> blockModelGeneric) {
 				if (blockModelGeneric.getModelFromData(tileEntityFrame.item.getMetadata()) instanceof StaticBlockModelMojang staticBlockModelMojang) {
 					List<IconCoordinate> texList = ((StaticBlockModelMojangAccessor) staticBlockModelMojang).blockframes$getCompiled().textures.values().stream().toList();

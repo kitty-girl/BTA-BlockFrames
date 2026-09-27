@@ -14,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
 public class TileEntityFrame extends TileEntity {
 	public ItemStack item = null;
 	public int textureId = 0;
+	public int color = 0xFFFFFFFF;
 
 	public TileEntityFrame() {}
 
@@ -21,6 +22,7 @@ public class TileEntityFrame extends TileEntity {
 	public void readAdditionalData(@NotNull CompoundTag compoundTag) {
 		item = ItemStack.readItemStackFromNbt(compoundTag.getCompound("Item"));
 		textureId = compoundTag.getInteger("Texture");
+		color = compoundTag.getIntegerOrDefault("Color", 0xFFFFFFFF);
 	}
 
 	@Override
@@ -28,6 +30,7 @@ public class TileEntityFrame extends TileEntity {
 		if (item != null)
 			compoundTag.putCompound("Item", item.writeToNBT(new CompoundTag()));
 		compoundTag.putInt("Texture", textureId);
+		compoundTag.putInt("Color", color);
 	}
 	public void dropItem(World world, TilePosc tileposc) {
 		if (item != null) {

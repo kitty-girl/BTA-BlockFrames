@@ -10,7 +10,7 @@ import net.minecraft.client.render.item.model.ItemModelStandard;
 @Environment(EnvType.CLIENT)
 public class BFModels {
 	 public static void initBlockModels(BlockModelDispatcher dispatcher) {
-		 dispatcher.addDispatch(BFBlocks.FRAME, new BlockModelFrameStandard<>(BFBlocks.FRAME));
+		 dispatcher.addDispatch(BFBlocks.FRAME, new BlockModelFrameStandard<>(BFBlocks.FRAME, BlockModelDispatcher.loadDataModel("blockframes:block/frame_block")));
 		 dispatcher.addDispatch(BFBlocks.FRAME_SLAB, new BlockModelFrameSlab<>(BFBlocks.FRAME_SLAB));
 		 dispatcher.addDispatch(BFBlocks.FRAME_STAIRS, new BlockModelFrameStairs<>(BFBlocks.FRAME_STAIRS));
 		 dispatcher.addDispatch(BFBlocks.FRAME_LAYER, new BlockModelFrameLayer<>(BFBlocks.FRAME_LAYER));
@@ -20,7 +20,7 @@ public class BFModels {
 		 dispatcher.addDispatch(BFBlocks.FRAME_DOOR_IRON_TOP, new BlockModelFrameDoor<>(BFBlocks.FRAME_DOOR_IRON_TOP, "blockframes:block/door/frame", false));
 		 dispatcher.addDispatch(BFBlocks.FRAME_DOOR_IRON_BOTTOM, new BlockModelFrameDoor<>(BFBlocks.FRAME_DOOR_IRON_BOTTOM, "blockframes:block/door/frame", true));
 
-		 dispatcher.addDispatch(BFBlocks.FRAME_FENCE, new BlockModelFrameFence<>(BFBlocks.FRAME_FENCE));
+		 dispatcher.addDispatch(BFBlocks.FRAME_FENCE, new BlockModelFrameFence<>(BFBlocks.FRAME_FENCE, "blockframes:block/fence/frame"));
 		 dispatcher.addDispatch(BFBlocks.FRAME_FENCE_THIN, new BlockModelFrameFenceThin<>(BFBlocks.FRAME_FENCE_THIN));
 		 dispatcher.addDispatch(BFBlocks.FRAME_FENCE_GATE, new BlockModelFrameFenceGate<>(BFBlocks.FRAME_FENCE_GATE));
 
@@ -36,7 +36,7 @@ public class BFModels {
 
 		 dispatcher.addDispatch(BFBlocks.FRAME_LEVER, new BlockModelFrameLever<>(BFBlocks.FRAME_LEVER).render3D(false));
 
-		 dispatcher.addDispatch(BFBlocks.FRAME_GHOST, new BlockModelFrameStandard<>(BFBlocks.FRAME_GHOST));
+		 dispatcher.addDispatch(BFBlocks.FRAME_GHOST, new BlockModelFrameStandard<>(BFBlocks.FRAME_GHOST, BlockModelDispatcher.loadDataModel("blockframes:block/frame_block")));
 
 		 dispatcher.addDispatch(BFBlocks.FRAME_SLAB_VERTICAL, new BlockModelFrameVerticalSlab<>(
 			 BFBlocks.FRAME_SLAB_VERTICAL,

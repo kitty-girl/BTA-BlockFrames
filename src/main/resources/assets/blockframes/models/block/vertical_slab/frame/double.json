@@ -1,8 +1,3 @@
 {
-  "parent": "blockframes:block/vertical_slab/double",
-  "textures": {
-    "top": "blockframes:block/block_frame",
-    "bottom": "blockframes:block/block_frame",
-    "side": "blockframes:block/block_frame"
-  }
+  "parent": "blockframes:block/frame_block"
 }

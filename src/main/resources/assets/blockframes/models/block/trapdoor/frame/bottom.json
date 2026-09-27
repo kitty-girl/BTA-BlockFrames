@@ -1,7 +1,22 @@
 {
-  "parent": "minecraft:block/trapdoor/bottom",
+  "parent": "block/block_thin",
   "textures": {
     "texture": "blockframes:block/block_frame",
-    "side": "blockframes:block/block_frame"
-  }
+    "side": "blockframes:block/block_frame",
+    "particle": "#texture"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 3, 16],
+      "faces": {
+        "north": {"uv": [16, 16, 0, 13], "rotation": 180, "texture": "#side", "cullface": "north", "tintindex": 0},
+        "east": {"uv": [0, 13, 16, 16], "texture": "#side", "cullface": "east", "tintindex": 0 },
+        "south": {"uv": [0, 13, 16, 16], "texture": "#side", "cullface": "south", "tintindex": 0},
+        "west": {"uv": [0, 13, 16, 16], "texture": "#side", "cullface": "west", "tintindex": 0 },
+        "up": {"uv": [0, 0, 16, 16], "texture": "#texture", "tintindex": 0 },
+        "down": {"uv": [0, 0, 16, 16], "texture": "#texture", "cullface": "down", "tintindex": 0 }
+      }
+    }
+  ]
 }

@@ -29,12 +29,14 @@ public class BFBlocks {
 		.addTags(FRAME_BLOCK_TAG)
 		.setHardness(2)
 		.setBlockSound(BlockSounds.METAL)
+		.setUseInternalLight()
 		.setCreativeInventoryPlacement(BlockFrames.CREATIVE_PLACEMENT);
 
 	public static BlockBuilder doorBuilder = new BlockBuilder(BlockFrames.MOD_ID)
 		.addTags(BlockTags.MINEABLE_BY_PICKAXE)
 		.addTags(FRAME_BLOCK_TAG)
 		.setHardness(2)
+		.setUseInternalLight()
 		.setBlockSound(BlockSounds.METAL);
 
 	public static Block<BlockLogicFrameStandard> FRAME;
@@ -60,7 +62,7 @@ public class BFBlocks {
 	public static Block<BlockLogicFrameVerticalSlab> FRAME_SLAB_VERTICAL;
 
 	public static void registerBlocks() {
-		FRAME = blockFrameBuilder.build("frame", blockId++, BlockLogicFrameStandard::new).withLitInteriorSurface(true);
+		FRAME = blockFrameBuilder.build("frame", blockId++, BlockLogicFrameStandard::new);
 		FRAME_SLAB = blockFrameBuilder.build("frame_slab", blockId++, BlockLogicFrameSlab::new);
 		FRAME_STAIRS = blockFrameBuilder.build("frame_stairs", blockId++, BlockLogicFrameStairs::new);
 		FRAME_LAYER = blockFrameBuilder.build("frame_layer", blockId++, BlockLogicFrameLayer::new);

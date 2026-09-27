@@ -1,6 +1,23 @@
 {
-  "parent": "minecraft:block/fence_thin/side",
   "textures": {
-    "center": "blockframes:block/block_frame"
-  }
+    "center": "blockframes:block/block_frame",
+    "overlay": "#center",
+    "particle_up": "#center",
+    "particle_down": "#center",
+    "particle_north": "#center",
+    "particle_south": "#center",
+    "particle_west": "#center",
+    "particle_east": "#center"
+  },
+  "elements": [
+    {
+      "from": [8, 0, 0],
+      "to": [8, 16, 8],
+      "rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+      "faces": {
+        "west": {"uv": [8, 0, 16, 16], "texture": "#center", "tintindex": 0},
+        "east": {"uv": [0, 0, 8, 16], "texture": "#center", "tintindex": 0}
+      }
+    }
+  ]
 }

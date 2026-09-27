@@ -1,6 +1,26 @@
 {
-  "parent": "minecraft:block/pressure_plate/idle",
+  "parent": "block/block_thin",
   "textures": {
-    "texture": "blockframes:block/block_frame"
-  }
+    "texture": "blockframes:block/block_frame",
+    "overlay": "#texture",
+    "particle_up": "#texture",
+    "particle_down": "#texture",
+    "particle_north": "#texture",
+    "particle_south": "#texture",
+    "particle_west": "#texture",
+    "particle_east": "#texture"
+  },
+  "elements": [
+    {   "from": [ 1, 0, 1 ],
+      "to": [ 15, 1, 15 ],
+      "faces": {
+        "down":  { "uv": [ 1,  1, 15, 15 ], "texture": "#texture", "cullface": "down", "tintindex": 0 },
+        "up":    { "uv": [ 1,  1, 15, 15 ], "texture": "#texture", "tintindex": 0 },
+        "north": { "uv": [ 1, 15, 15, 16 ], "texture": "#texture", "tintindex": 0 },
+        "south": { "uv": [ 1, 15, 15, 16 ], "texture": "#texture", "tintindex": 0 },
+        "west":  { "uv": [ 1, 15, 15, 16 ], "texture": "#texture", "tintindex": 0 },
+        "east":  { "uv": [ 1, 15, 15, 16 ], "texture": "#texture", "tintindex": 0 }
+      }
+    }
+  ]
 }

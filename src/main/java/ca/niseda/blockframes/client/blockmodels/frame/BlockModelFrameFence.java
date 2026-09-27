@@ -13,8 +13,8 @@ import org.jetbrains.annotations.NotNull;
 
 @Environment(EnvType.CLIENT)
 public class BlockModelFrameFence<T extends BlockLogicFence> extends BlockModelGenericFence<T> implements IBlockModelFrame {
-	public BlockModelFrameFence(@NotNull Block<T> block) {
-		super(block, "blockframes:block/fence/frame");
+	public BlockModelFrameFence(@NotNull Block<T> block, @NotNull String basekey) {
+		super(block, basekey);
 	}
 
 	@Override
