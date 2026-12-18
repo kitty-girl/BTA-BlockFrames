@@ -21,7 +21,7 @@ public class TileEntityFrame extends TileEntity {
 	@Override
 	public void readAdditionalData(@NotNull CompoundTag compoundTag) {
 		item = ItemStack.readItemStackFromNbt(compoundTag.getCompound("Item"));
-		textureId = compoundTag.getInteger("Texture");
+		textureId = compoundTag.getIntegerOrDefault("Texture", 0);
 		color = compoundTag.getIntegerOrDefault("Color", 0xFFFFFFFF);
 	}
 

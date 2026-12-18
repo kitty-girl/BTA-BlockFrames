@@ -35,7 +35,6 @@ public class BlockLogicVerticalSlab extends BlockLogicRotatable {
 		super(block, modelBlock.getMaterial());
 		this.modelBlock = modelBlock;
 		this.modelBlockMetadata = modelBlockMetadata;
-		block.withLightBlock(1);
 	}
 
 	public void initializeBlock() {
